@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Inicio | Mi espacio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Normal">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú del socio">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link is-active" href="index.html" aria-current="page">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="perfil.html">
+          <span aria-hidden="true">♙</span> Mi Perfil
+        </a>
+        <a class="sidebar-link" href="membresia.html">
+          <span aria-hidden="true">▣</span> Mi Membresía y Pagos
+        </a>
+        <a class="sidebar-link" href="asistencias.html">
+          <span aria-hidden="true">⇥</span> Historial de Accesos
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar user-avatar-badge" id="user-sidebar-avatar" aria-hidden="true">S</span>
+        <span><strong data-user-name></strong><small>Socio</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow user-eyebrow">Portal del socio</p>
+          <h1 class="page-title">Inicio</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <p class="form-message" id="user-global-message" role="status" aria-live="polite" hidden></p>
+
+      <section id="user-home-view" aria-labelledby="welcome-title">
+        <section class="welcome-card user-welcome">
+          <p class="eyebrow">Resumen rápido</p>
+          <h2 id="welcome-title">¡Hola, <span data-user-name></span>!</h2>
+          <p>Consulta al instante el estado de tu membresía, tu pase de acceso y los avisos del gimnasio.</p>
+        </section>
+
+        <section class="user-home-grid" aria-label="Estado de membresía y código de acceso">
+          <article class="info-card user-membership-hero">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow user-eyebrow">Estado de membresía</p>
+                <h2 id="home-plan-name">—</h2>
+              </div>
+              <span class="member-status" id="home-plan-status">—</span>
+            </div>
+
+            <div class="days-counter-box">
+              <div class="days-counter-number" id="home-days-remaining">—</div>
+              <div class="days-counter-label">
+                <strong id="home-days-caption">Días restantes</strong>
+                <span id="home-expiry-date">Vencimiento: —</span>
+              </div>
+            </div>
+
+            <div class="user-hero-actions">
+              <a class="primary-button user-primary-btn" href="membresia.html">Ver beneficios y renovar</a>
+            </div>
+          </article>
+
+          <article class="info-card user-qr-card" aria-labelledby="qr-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow user-eyebrow">Acceso rápido</p>
+                <h2 id="qr-title">Código de acceso</h2>
+              </div>
+              <button class="secondary-button btn-compact" id="refresh-qr-button" type="button">Actualizar</button>
+            </div>
+            <div class="qr-box">
+              <div class="qr-canvas" id="user-qr-container" aria-live="polite"></div>
+              <div class="qr-details">
+                <span class="qr-label">Matrícula numérica</span>
+                <strong class="qr-matricula" id="user-matricula">—</strong>
+                <small class="field-hint">Presenta este código QR o tu matrícula en la recepción o torniquete.</small>
+                <span class="qr-token" id="user-qr-token"></span>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="info-card" aria-labelledby="notices-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Comunicados</p>
+              <h2 id="notices-title">Aviso rápido</h2>
+            </div>
+          </div>
+          <ul class="notices-list" id="user-notices-list"></ul>
+          <p class="empty-state" id="user-notices-empty" hidden>No hay avisos nuevos por el momento.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/qr.js?v=2" defer></script>
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

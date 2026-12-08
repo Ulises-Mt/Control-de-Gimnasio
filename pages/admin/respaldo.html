@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Respaldo y recuperación | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Administrador">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú principal">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="gestionsocial.html">
+          <span aria-hidden="true">♙</span> Clientes
+        </a>
+        <a class="sidebar-link" href="membresias.html">
+          <span aria-hidden="true">▣</span> Membresías y pagos
+        </a>
+        <a class="sidebar-link" href="accesos.html">
+          <span aria-hidden="true">⇥</span> Control de accesos
+        </a>
+        <a class="sidebar-link" href="reportes.html">
+          <span aria-hidden="true">▤</span> Reportes
+        </a>
+        <a class="sidebar-link" href="usuarios.html">
+          <span aria-hidden="true">⚙</span> Usuarios
+        </a>
+        <a class="sidebar-link is-active" href="respaldo.html" aria-current="page">
+          <span aria-hidden="true">⛁</span> Respaldo BD
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar" aria-hidden="true">A</span>
+        <span><strong data-user-name></strong><small>Administrador</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1 class="page-title">Respaldo y recuperación BD</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="info-card member-form-card" aria-labelledby="backup-title">
+        <div class="section-heading member-form-heading">
+          <div>
+            <p class="eyebrow">Respaldo</p>
+            <h2 id="backup-title">Generar copia de seguridad</h2>
+          </div>
+        </div>
+        <p class="form-message" id="backup-message" role="status" aria-live="polite"></p>
+        <p class="field-hint">Genera una copia de seguridad completa de la base de datos mediante <code>mysqldump</code>. Los archivos se guardan en la carpeta <code>/backups</code> del proyecto.</p>
+        <div class="form-actions">
+          <button class="primary-button" id="create-backup-button" type="button">Generar respaldo ahora</button>
+        </div>
+      </section>
+
+      <section class="info-card member-list-card" aria-labelledby="backup-list-title">
+        <div class="section-heading member-list-heading">
+          <div>
+            <p class="eyebrow">Recuperación</p>
+            <h2 id="backup-list-title">Respaldos disponibles</h2>
+          </div>
+          <span class="member-total" id="backup-total" aria-live="polite"></span>
+        </div>
+        <p class="table-empty" id="backup-empty" hidden>No hay respaldos disponibles.</p>
+        <div class="table-scroll">
+          <table class="member-table">
+            <thead>
+              <tr>
+                <th scope="col">Archivo</th>
+                <th scope="col">Tamaño</th>
+                <th scope="col">Fecha</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="backup-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

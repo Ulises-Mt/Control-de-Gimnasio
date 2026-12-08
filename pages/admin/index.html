@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Panel de administración | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Administrador">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú principal">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link is-active" href="index.html" aria-current="page">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="gestionsocial.html">
+          <span aria-hidden="true">♙</span> Clientes
+        </a>
+        <a class="sidebar-link" href="membresias.html">
+          <span aria-hidden="true">▣</span> Membresías y pagos
+        </a>
+        <a class="sidebar-link" href="accesos.html">
+          <span aria-hidden="true">⇥</span> Control de accesos
+        </a>
+        <a class="sidebar-link" href="reportes.html">
+          <span aria-hidden="true">▤</span> Reportes
+        </a>
+        <a class="sidebar-link" href="usuarios.html">
+          <span aria-hidden="true">⚙</span> Usuarios
+        </a>
+        <a class="sidebar-link" href="respaldo.html">
+          <span aria-hidden="true">⛁</span> Respaldo BD
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar" aria-hidden="true">A</span>
+        <span><strong data-user-name></strong><small>Administrador</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1 class="page-title" id="page-title">Panel principal</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <section id="overview-view" aria-labelledby="welcome-title">
+        <section class="welcome-card" aria-labelledby="welcome-title">
+          <p class="eyebrow">Panel de administración</p>
+          <h2 id="welcome-title">¡Bienvenido, <span data-user-name></span>!</h2>
+          <p>Consulta los indicadores y la actividad de tu gimnasio.</p>
+        </section>
+
+        <section class="metric-grid" aria-label="Estado de membresías">
+          <article class="metric-card">
+            <p class="metric-label">Membresías activas</p>
+            <p class="metric-value" data-metric="membresiasActivas" aria-live="polite">—</p>
+            <p class="metric-caption">Vigentes a la fecha</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Próximas a vencer</p>
+            <p class="metric-value" data-metric="membresiasProximas" aria-live="polite">—</p>
+            <p class="metric-caption">En los próximos 3 días</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Vencidas</p>
+            <p class="metric-value" data-metric="membresiasVencidas" aria-live="polite">—</p>
+            <p class="metric-caption">Sin renovar</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Accesos de hoy</p>
+            <p class="metric-value" data-metric="accesosHoy" aria-live="polite">—</p>
+            <p class="metric-caption">Check-ins registrados hoy</p>
+          </article>
+        </section>
+
+        <section class="info-card checkins-card" aria-labelledby="checkins-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Actividad de hoy</p>
+              <h2 id="checkins-title">Check-ins del día</h2>
+            </div>
+            <span class="alert-count" id="checkins-count" aria-live="polite">—</span>
+          </div>
+          <p class="empty-state" id="checkins-empty" hidden>No hay check-ins registrados hoy.</p>
+          <ul class="checkins-list" id="checkins-list"></ul>
+          <p class="list-note" id="checkins-note" hidden></p>
+        </section>
+
+        <section class="info-card expiry-card" aria-labelledby="expiry-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Seguimiento</p>
+              <h2 id="expiry-title">Membresías por vencer</h2>
+            </div>
+            <span class="alert-count" id="expiry-count" aria-live="polite">—</span>
+          </div>
+          <p class="empty-state" id="expiry-empty" hidden>No hay membresías que venzan hoy o en los próximos 3 días.</p>
+          <ul class="expiry-list" id="expiry-list"></ul>
+          <p class="list-note" id="expiry-note" hidden></p>
+        </section>
+
+        <section class="info-card member-form-card" aria-labelledby="admin-notices-title">
+          <div class="section-heading member-form-heading">
+            <div>
+              <p class="eyebrow">Comunicados</p>
+              <h2 id="admin-notices-title">Publicar aviso para socios</h2>
+            </div>
+            <button class="secondary-button" id="cancel-notice-edit" type="button" hidden>Cancelar edición</button>
+          </div>
+          <p class="form-message" id="admin-notices-message" role="status" aria-live="polite"></p>
+          <form id="notice-form">
+            <input id="notice-id" name="idanuncio" type="hidden">
+            <input id="notice-action" name="accion" type="hidden" value="crearAviso">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="notice-title">Título del aviso <span aria-hidden="true">*</span></label>
+                <input id="notice-title" name="titulo" maxlength="120" placeholder="Ej. Horario especial o Mantenimiento" required>
+              </div>
+              <div class="form-field">
+                <label for="notice-type">Tipo de aviso <span aria-hidden="true">*</span></label>
+                <select id="notice-type" name="tipo" required>
+                  <option value="info">Informativo</option>
+                  <option value="alerta">Aviso importante</option>
+                  <option value="urgente">Urgente</option>
+                </select>
+              </div>
+              <div class="form-field form-field-wide">
+                <label for="notice-body">Mensaje <span aria-hidden="true">*</span></label>
+                <textarea id="notice-body" name="mensaje" maxlength="2000" rows="3" placeholder="Escribe el comunicado que verán los socios en su panel de inicio" required></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-button" id="save-notice-button" type="submit">Publicar aviso</button>
+            </div>
+          </form>
+
+          <div class="plan-list-wrap">
+            <h3>Avisos publicados</h3>
+            <p class="empty-state" id="admin-notices-empty" hidden>No hay avisos publicados.</p>
+            <ul class="notices-list" id="admin-notices-list"></ul>
+          </div>
+        </section>
+
+        <section class="info-card" aria-labelledby="info-title">
+          <h2 id="info-title">Tu información</h2>
+          <dl class="user-info">
+            <div><dt>Nombre</dt><dd data-user-name></dd></div>
+            <div><dt>Correo</dt><dd data-user-email></dd></div>
+            <div><dt>Rol</dt><dd><span class="role-badge admin" data-user-role></span></dd></div>
+          </dl>
+        </section>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+.DS_Store
+Thumbs.db
+.env
+.vscode/
+
+uploads/socios/*
+!uploads/socios/.htaccess

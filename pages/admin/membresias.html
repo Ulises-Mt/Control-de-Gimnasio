@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Membresías | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Administrador">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú principal">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="gestionsocial.html">
+          <span aria-hidden="true">♙</span> Clientes
+        </a>
+        <a class="sidebar-link is-active" href="membresias.html" aria-current="page">
+          <span aria-hidden="true">▣</span> Membresías y pagos
+        </a>
+        <a class="sidebar-link" href="accesos.html">
+          <span aria-hidden="true">⇥</span> Control de accesos
+        </a>
+        <a class="sidebar-link" href="reportes.html">
+          <span aria-hidden="true">▤</span> Reportes
+        </a>
+        <a class="sidebar-link" href="usuarios.html">
+          <span aria-hidden="true">⚙</span> Usuarios
+        </a>
+        <a class="sidebar-link" href="respaldo.html">
+          <span aria-hidden="true">⛁</span> Respaldo BD
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar" aria-hidden="true">A</span>
+        <span><strong data-user-name></strong><small>Administrador</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1 class="page-title">Membresías y pagos</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="info-card member-form-card" aria-labelledby="membership-title">
+        <div class="section-heading member-form-heading">
+          <div>
+            <p class="eyebrow">Planes</p>
+            <h2 id="membership-title">Agregar tipo de membresía</h2>
+          </div>
+        </div>
+        <p class="form-message" id="membership-message" role="status" aria-live="polite"></p>
+        <form id="plan-form">
+          <input id="plan-id" name="idplan" type="hidden">
+          <input id="plan-action" type="hidden" value="crearPlan">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="plan-name">Nombre del tipo <span aria-hidden="true">*</span></label>
+              <input id="plan-name" name="nombreplan" maxlength="45" required>
+            </div>
+            <div class="form-field">
+              <label for="plan-cost">Costo (MXN) <span aria-hidden="true">*</span></label>
+              <input id="plan-cost" name="costo" type="number" min="0.01" max="99999999" step="0.01" inputmode="decimal" required>
+            </div>
+            <div class="form-field">
+              <label for="plan-duration">Duración en días <span aria-hidden="true">*</span></label>
+              <input id="plan-duration" name="duracionDias" type="number" min="1" max="3650" step="1" required>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="secondary-button" id="cancel-plan-edit" type="button" hidden>Cancelar edición</button>
+            <button class="primary-button" id="save-plan-button" type="submit">Guardar tipo</button>
+          </div>
+        </form>
+        <div class="plan-list-wrap">
+          <h3>Tipos de membresía disponibles</h3>
+          <p class="field-hint">Puedes editar cualquier tipo. Solo se pueden eliminar los que aún no estén asignados a membresías, para conservar el historial.</p>
+          <ul class="plan-list" id="plan-list"></ul>
+          <p class="empty-state" id="plan-empty" hidden>Aún no hay tipos de membresía. Al eliminar un tipo utilizado por membresías existentes, se conservará para proteger el historial.</p>
+        </div>
+      </section>
+
+      <section class="info-card member-form-card" aria-labelledby="assign-title">
+        <div class="section-heading member-form-heading">
+          <div>
+            <p class="eyebrow">Asignación</p>
+            <h2 id="assign-title">Agregar membresía a un socio</h2>
+          </div>
+        </div>
+        <p class="form-message" id="assign-message" role="status" aria-live="polite"></p>
+        <form id="membership-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="membership-member">Socio <span aria-hidden="true">*</span></label>
+              <select id="membership-member" name="idcliente" required></select>
+            </div>
+            <div class="form-field">
+              <label for="membership-plan">Tipo de membresía <span aria-hidden="true">*</span></label>
+              <select id="membership-plan" name="idplan" required></select>
+            </div>
+            <div class="form-field">
+              <label for="membership-payment-method">Método de pago <span aria-hidden="true">*</span></label>
+              <select id="membership-payment-method" name="metodoPago" required>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" id="assign-membership-button" type="submit">Asignar membresía</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="info-card member-list-card" aria-labelledby="membership-list-title">
+        <div class="section-heading member-list-heading">
+          <div>
+            <p class="eyebrow">Socios</p>
+            <h2 id="membership-list-title">Membresías registradas</h2>
+          </div>
+          <span class="member-total" id="membership-total" aria-live="polite"></span>
+        </div>
+        <p class="table-empty" id="membership-empty" hidden>No hay membresías registradas.</p>
+        <div class="table-scroll">
+          <table class="member-table membership-table">
+            <thead>
+              <tr>
+                <th scope="col">Socio</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Inicio</th>
+                <th scope="col">Vencimiento</th>
+                <th scope="col">Estado</th>
+                <th scope="col">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="membership-table-body"></tbody>
+          </table>
+        </div>
+        <p class="list-note" id="membership-note" hidden></p>
+      </section>
+
+      <section class="info-card member-form-card" aria-labelledby="payment-title">
+        <div class="section-heading member-form-heading">
+          <div>
+            <p class="eyebrow">Cobros</p>
+            <h2 id="payment-title">Registrar pago</h2>
+          </div>
+        </div>
+        <p class="form-message" id="payment-message" role="status" aria-live="polite"></p>
+        <form id="payment-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="payment-member">Socio <span aria-hidden="true">*</span></label>
+              <select id="payment-member" name="idcliente" required></select>
+            </div>
+            <div class="form-field">
+              <label for="payment-amount">Monto (MXN) <span aria-hidden="true">*</span></label>
+              <input id="payment-amount" name="monto" type="number" min="0.01" max="99999999" step="0.01" inputmode="decimal" required>
+            </div>
+            <div class="form-field">
+              <label for="payment-method">Método de pago <span aria-hidden="true">*</span></label>
+              <select id="payment-method" name="metodoPago" required>
+                <option value="Efectivo">Efectivo</option>
+                <option value="Tarjeta">Tarjeta</option>
+                <option value="Transferencia">Transferencia</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" type="submit">Registrar pago</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="info-card member-list-card" aria-labelledby="payment-history-title">
+        <div class="section-heading member-list-heading">
+          <div>
+            <p class="eyebrow">Historial</p>
+            <h2 id="payment-history-title">Historial de pagos</h2>
+          </div>
+          <span class="member-total" id="payment-total" aria-live="polite"></span>
+        </div>
+        <p class="table-empty" id="payment-empty" hidden>No hay pagos registrados.</p>
+        <div class="table-scroll">
+          <table class="member-table payment-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Socio</th>
+                <th scope="col">Monto</th>
+                <th scope="col">Método</th>
+                <th scope="col">Registrado por</th>
+              </tr>
+            </thead>
+            <tbody id="payment-table-body"></tbody>
+          </table>
+        </div>
+        <p class="list-note" id="payment-note" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

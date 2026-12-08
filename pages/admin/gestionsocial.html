@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Gestión de socios | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Administrador">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú principal">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link is-active" href="gestionsocial.html" aria-current="page">
+          <span aria-hidden="true">♙</span> Clientes
+        </a>
+        <a class="sidebar-link" href="membresias.html">
+          <span aria-hidden="true">▣</span> Membresías y pagos
+        </a>
+        <a class="sidebar-link" href="accesos.html">
+          <span aria-hidden="true">⇥</span> Control de accesos
+        </a>
+        <a class="sidebar-link" href="reportes.html">
+          <span aria-hidden="true">▤</span> Reportes
+        </a>
+        <a class="sidebar-link" href="usuarios.html">
+          <span aria-hidden="true">⚙</span> Usuarios
+        </a>
+        <a class="sidebar-link" href="respaldo.html">
+          <span aria-hidden="true">⛁</span> Respaldo BD
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar" aria-hidden="true">A</span>
+        <span><strong data-user-name></strong><small>Administrador</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1 class="page-title" id="page-title">Gestión de socios</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <section id="members-view" aria-labelledby="members-title">
+        <section class="info-card member-form-card" aria-labelledby="members-title">
+          <div class="section-heading member-form-heading">
+            <div>
+              <p class="eyebrow">Directorio</p>
+              <h2 id="members-title">Registrar nuevo socio</h2>
+            </div>
+            <button class="secondary-button" id="cancel-member-edit" type="button" hidden>Cancelar edición</button>
+          </div>
+          <p class="form-message" id="members-message" role="status" aria-live="polite"></p>
+          <form id="member-form" enctype="multipart/form-data">
+            <input id="member-id" name="idcliente" type="hidden">
+            <input id="member-action" name="accion" type="hidden" value="crear">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="member-name">Nombre <span aria-hidden="true">*</span></label>
+                <input id="member-name" name="nombre" maxlength="45" autocomplete="given-name" required>
+              </div>
+              <div class="form-field">
+                <label for="member-lastname">Apellidos <span aria-hidden="true">*</span></label>
+                <input id="member-lastname" name="apellidos" maxlength="100" autocomplete="family-name" required>
+              </div>
+              <div class="form-field">
+                <label for="member-phone">Teléfono</label>
+                <input id="member-phone" name="telefono" maxlength="45" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label for="member-email">Correo electrónico <span id="member-email-required" aria-hidden="true">*</span></label>
+                <input id="member-email" name="correo" type="email" maxlength="45" autocomplete="email" required>
+              </div>
+              <div class="form-field">
+                <label for="member-password">Contraseña para iniciar sesión <span id="member-password-required" aria-hidden="true">*</span></label>
+                <input id="member-password" name="password" type="password" minlength="8" maxlength="4096" autocomplete="new-password" required>
+                <span class="field-hint" id="member-password-hint">Obligatoria para crear la cuenta. Mínimo 8 caracteres.</span>
+              </div>
+              <div class="form-field">
+                <label for="member-photo">Foto (JPG, PNG o WebP; máximo 2 MB)</label>
+                <input id="member-photo" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+                <img class="photo-preview" id="member-photo-preview" alt="Vista previa de la foto del socio" hidden>
+                <span class="field-hint" id="member-photo-hint">Opcional</span>
+              </div>
+            </div>
+
+            <fieldset class="form-section">
+              <legend>Contacto de emergencia</legend>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="emergency-name">Nombre del contacto</label>
+                  <input id="emergency-name" name="contactoEmergencia" maxlength="100">
+                </div>
+                <div class="form-field">
+                  <label for="emergency-phone">Teléfono de emergencia</label>
+                  <input id="emergency-phone" name="telefonoEmergencia" maxlength="45" autocomplete="tel">
+                </div>
+                <div class="form-field">
+                  <label for="emergency-relation">Parentesco o relación</label>
+                  <input id="emergency-relation" name="relacionEmergencia" maxlength="45">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>Historial físico o médico <span class="optional-label">(opcional)</span></legend>
+              <p class="field-hint">Guarda solo la información necesaria para el entrenamiento.</p>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="member-weight">Peso (kg)</label>
+                  <input id="member-weight" name="pesoKg" type="number" min="1" max="500" step="0.01" inputmode="decimal">
+                </div>
+                <div class="form-field">
+                  <label for="member-height">Estatura (cm)</label>
+                  <input id="member-height" name="alturaCm" type="number" min="30" max="250" step="0.01" inputmode="decimal">
+                </div>
+                <div class="form-field form-field-wide">
+                  <label for="member-conditions">Padecimientos o notas importantes</label>
+                  <textarea id="member-conditions" name="padecimientos" maxlength="3000" rows="3"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <button class="primary-button" id="save-member-button" type="submit">Registrar socio</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="info-card member-list-card" aria-labelledby="member-list-title">
+          <div class="section-heading member-list-heading">
+            <div>
+              <p class="eyebrow">Directorio</p>
+              <h2 id="member-list-title">Lista de socios</h2>
+            </div>
+            <span class="member-total" id="member-total" aria-live="polite"></span>
+          </div>
+          <div class="member-filters">
+            <div class="form-field">
+              <label for="member-search">Buscar socio</label>
+              <input id="member-search" type="search" placeholder="Nombre, correo o teléfono">
+            </div>
+            <div class="form-field">
+              <label for="member-status-filter">Estado</label>
+              <select id="member-status-filter">
+                <option value="todos">Todos</option>
+                <option value="Activo">Activos</option>
+                <option value="Inactivo">Inactivos</option>
+              </select>
+            </div>
+          </div>
+          <p class="table-empty" id="member-list-empty" hidden>No se encontraron socios con esos filtros.</p>
+          <div class="table-scroll">
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th scope="col">Socio</th>
+                  <th scope="col">Contacto</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col">Registro</th>
+                  <th scope="col">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="member-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

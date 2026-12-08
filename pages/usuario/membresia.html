@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mi Membresía y Pagos | Mi espacio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Normal">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú del socio">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="perfil.html">
+          <span aria-hidden="true">♙</span> Mi Perfil
+        </a>
+        <a class="sidebar-link is-active" href="membresia.html" aria-current="page">
+          <span aria-hidden="true">▣</span> Mi Membresía y Pagos
+        </a>
+        <a class="sidebar-link" href="asistencias.html">
+          <span aria-hidden="true">⇥</span> Historial de Accesos
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar user-avatar-badge" id="user-sidebar-avatar" aria-hidden="true">S</span>
+        <span><strong data-user-name></strong><small>Socio</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow user-eyebrow">Portal del socio</p>
+          <h1 class="page-title">Mi Membresía y Pagos</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <p class="form-message" id="user-global-message" role="status" aria-live="polite" hidden></p>
+
+      <section id="user-membership-view" aria-labelledby="my-membership-title">
+        <section class="info-card member-form-card">
+          <div class="section-heading member-form-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Suscripción</p>
+              <h2 id="my-membership-title">Detalle del plan actual</h2>
+            </div>
+            <span class="member-status" id="detail-plan-status">—</span>
+          </div>
+
+          <div id="detail-plan-body">
+            <dl class="user-info">
+              <div><dt>Plan contratado</dt><dd id="detail-plan-name">—</dd></div>
+              <div><dt>Costo</dt><dd id="detail-plan-cost">—</dd></div>
+              <div><dt>Inicio</dt><dd id="detail-plan-start">—</dd></div>
+              <div><dt>Vencimiento</dt><dd id="detail-plan-end">—</dd></div>
+              <div><dt>Días restantes</dt><dd id="detail-plan-days">—</dd></div>
+            </dl>
+            <div class="plan-perks-wrap">
+              <h3>Beneficios incluidos</h3>
+              <ul class="plan-perks-list" id="detail-plan-perks"></ul>
+            </div>
+          </div>
+          <p class="empty-state" id="detail-plan-empty" hidden>No tienes una membresía registrada actualmente. Selecciona un plan abajo para comenzar.</p>
+        </section>
+
+        <section class="info-card member-form-card" aria-labelledby="catalog-title">
+          <div class="section-heading member-form-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Planes disponibles</p>
+              <h2 id="catalog-title">Renovación y cambio de plan</h2>
+            </div>
+          </div>
+          <p class="form-message" id="user-plan-message" role="status" aria-live="polite"></p>
+          <div class="plan-catalog-grid" id="user-plan-catalog"></div>
+          <p class="empty-state" id="user-plan-catalog-empty" hidden>No hay planes disponibles en este momento.</p>
+
+          <div class="plan-requests-wrap" id="user-requests-wrap" hidden>
+            <h3>Solicitudes recientes de cambio de plan</h3>
+            <ul class="notices-list" id="user-requests-list"></ul>
+          </div>
+        </section>
+
+        <section class="info-card" aria-labelledby="user-payments-title">
+          <div class="section-heading member-list-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Comprobantes</p>
+              <h2 id="user-payments-title">Historial de pagos</h2>
+            </div>
+            <span class="member-total" id="user-payments-total" aria-live="polite"></span>
+          </div>
+          <p class="table-empty" id="user-payments-empty" hidden>Aún no tienes pagos registrados.</p>
+          <div class="table-scroll">
+            <table class="member-table payment-table">
+              <thead>
+                <tr>
+                  <th scope="col">Folio</th>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Monto</th>
+                  <th scope="col">Método</th>
+                  <th scope="col">Referencia</th>
+                  <th scope="col">Comprobante</th>
+                </tr>
+              </thead>
+              <tbody id="user-payments-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="plan-action-modal" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="plan-modal-title">
+      <div class="section-heading member-form-heading">
+        <div>
+          <p class="eyebrow user-eyebrow" id="plan-modal-eyebrow">Confirmar operación</p>
+          <h2 id="plan-modal-title">Renovar plan</h2>
+        </div>
+        <button class="secondary-button btn-compact" id="close-plan-modal" type="button" aria-label="Cerrar">✕</button>
+      </div>
+      <p class="field-hint" id="plan-modal-summary"></p>
+      <p class="form-message" id="plan-modal-message" role="status" aria-live="polite"></p>
+      <form id="plan-modal-form">
+        <input id="modal-plan-id" name="idplan" type="hidden">
+        <input id="modal-plan-action" name="accion" type="hidden">
+        <div class="form-field" id="modal-payment-method-wrap">
+          <label for="modal-payment-method">Método de pago en línea</label>
+          <select id="modal-payment-method" name="metodoPago">
+            <option value="Tarjeta">Tarjeta de crédito / débito</option>
+            <option value="Transferencia">Transferencia SPEI</option>
+          </select>
+        </div>
+        <div class="form-field" id="modal-comment-wrap" hidden>
+          <label for="modal-plan-comment">Motivo o comentario (opcional)</label>
+          <textarea id="modal-plan-comment" name="comentario" maxlength="255" rows="3" placeholder="Ej. Quiero cambiar al plan trimestral a partir del próximo mes"></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="secondary-button" id="cancel-plan-modal" type="button">Cancelar</button>
+          <button class="primary-button user-primary-btn" id="confirm-plan-modal" type="submit">Confirmar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

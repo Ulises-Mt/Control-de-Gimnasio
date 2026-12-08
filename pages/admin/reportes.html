@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Reportes | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Administrador">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú principal">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="gestionsocial.html">
+          <span aria-hidden="true">♙</span> Clientes
+        </a>
+        <a class="sidebar-link" href="membresias.html">
+          <span aria-hidden="true">▣</span> Membresías y pagos
+        </a>
+        <a class="sidebar-link" href="accesos.html">
+          <span aria-hidden="true">⇥</span> Control de accesos
+        </a>
+        <a class="sidebar-link is-active" href="reportes.html" aria-current="page">
+          <span aria-hidden="true">▤</span> Reportes
+        </a>
+        <a class="sidebar-link" href="usuarios.html">
+          <span aria-hidden="true">⚙</span> Usuarios
+        </a>
+        <a class="sidebar-link" href="respaldo.html">
+          <span aria-hidden="true">⛁</span> Respaldo BD
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar" aria-hidden="true">A</span>
+        <span><strong data-user-name></strong><small>Administrador</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1 class="page-title">Reportes y consultas</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="info-card member-form-card" aria-labelledby="report-membership-title">
+        <div class="section-heading member-form-heading">
+          <div>
+            <p class="eyebrow">Estado global</p>
+            <h2 id="report-membership-title">Membresías</h2>
+          </div>
+        </div>
+        <section class="metric-grid" aria-label="Contadores de membresías">
+          <article class="metric-card">
+            <p class="metric-label">Activas</p>
+            <p class="metric-value" id="report-activas" aria-live="polite">—</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Próximas a vencer</p>
+            <p class="metric-value" id="report-proximas" aria-live="polite">—</p>
+            <p class="metric-caption">En los próximos 7 días</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Vencidas</p>
+            <p class="metric-value" id="report-vencidas" aria-live="polite">—</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Canceladas</p>
+            <p class="metric-value" id="report-canceladas" aria-live="polite">—</p>
+          </article>
+        </section>
+      </section>
+
+      <section class="info-card member-list-card" aria-labelledby="report-attendance-title">
+        <div class="section-heading member-list-heading">
+          <div>
+            <p class="eyebrow">Bitácora</p>
+            <h2 id="report-attendance-title">Historial de asistencias</h2>
+          </div>
+          <span class="member-total" id="report-attendance-total" aria-live="polite"></span>
+        </div>
+        <div class="report-filters">
+          <div class="form-field">
+            <label for="report-asist-desde">Desde</label>
+            <input id="report-asist-desde" type="date">
+          </div>
+          <div class="form-field">
+            <label for="report-asist-hasta">Hasta</label>
+            <input id="report-asist-hasta" type="date">
+          </div>
+          <div class="form-field">
+            <label for="report-asist-cliente">Socio</label>
+            <select id="report-asist-cliente">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <button class="secondary-button" id="report-asist-filter" type="button">Filtrar</button>
+          </div>
+        </div>
+        <p class="table-empty" id="report-attendance-empty" hidden>No hay registros de asistencia con esos filtros.</p>
+        <div class="table-scroll">
+          <table class="member-table">
+            <thead>
+              <tr>
+                <th scope="col">Socio</th>
+                <th scope="col">Fecha y hora de entrada</th>
+              </tr>
+            </thead>
+            <tbody id="report-attendance-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="info-card member-list-card" aria-labelledby="report-payments-title">
+        <div class="section-heading member-list-heading">
+          <div>
+            <p class="eyebrow">Cobros</p>
+            <h2 id="report-payments-title">Historial de pagos</h2>
+          </div>
+          <span class="member-total" id="report-payment-total" aria-live="polite"></span>
+        </div>
+        <div class="report-filters">
+          <div class="form-field">
+            <label for="report-pago-desde">Desde</label>
+            <input id="report-pago-desde" type="date">
+          </div>
+          <div class="form-field">
+            <label for="report-pago-hasta">Hasta</label>
+            <input id="report-pago-hasta" type="date">
+          </div>
+          <div class="form-field">
+            <label for="report-pago-cliente">Socio</label>
+            <select id="report-pago-cliente">
+              <option value="">Todos</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <button class="secondary-button" id="report-pago-filter" type="button">Filtrar</button>
+          </div>
+        </div>
+        <p class="table-empty" id="report-payment-empty" hidden>No hay pagos registrados con esos filtros.</p>
+        <div class="table-scroll">
+          <table class="member-table payment-table">
+            <thead>
+              <tr>
+                <th scope="col">Fecha</th>
+                <th scope="col">Socio</th>
+                <th scope="col">Monto</th>
+                <th scope="col">Método</th>
+                <th scope="col">Referencia</th>
+                <th scope="col">Registrado por</th>
+              </tr>
+            </thead>
+            <tbody id="report-payment-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

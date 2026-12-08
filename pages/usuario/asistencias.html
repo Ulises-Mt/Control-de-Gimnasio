@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Historial de Accesos | Mi espacio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Normal">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú del socio">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="perfil.html">
+          <span aria-hidden="true">♙</span> Mi Perfil
+        </a>
+        <a class="sidebar-link" href="membresia.html">
+          <span aria-hidden="true">▣</span> Mi Membresía y Pagos
+        </a>
+        <a class="sidebar-link is-active" href="asistencias.html" aria-current="page">
+          <span aria-hidden="true">⇥</span> Historial de Accesos
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar user-avatar-badge" id="user-sidebar-avatar" aria-hidden="true">S</span>
+        <span><strong data-user-name></strong><small>Socio</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow user-eyebrow">Portal del socio</p>
+          <h1 class="page-title">Historial de Accesos</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <p class="form-message" id="user-global-message" role="status" aria-live="polite" hidden></p>
+
+      <section id="user-attendance-view" aria-labelledby="user-attendance-title">
+        <section class="metric-grid" aria-label="Estadísticas de asistencia">
+          <article class="metric-card user-stat-highlight">
+            <p class="metric-label">Días asistidos este mes</p>
+            <p class="metric-value" id="stat-days-month" aria-live="polite">—</p>
+            <p class="metric-caption">¡Sigue sumando días activos!</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Entradas del mes</p>
+            <p class="metric-value" id="stat-visits-month" aria-live="polite">—</p>
+            <p class="metric-caption">Registros en el mes actual</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Total histórico</p>
+            <p class="metric-value" id="stat-visits-total" aria-live="polite">—</p>
+            <p class="metric-caption">Visitas registradas</p>
+          </article>
+          <article class="metric-card">
+            <p class="metric-label">Última visita</p>
+            <p class="metric-value metric-value-sm" id="stat-last-visit" aria-live="polite">—</p>
+            <p class="metric-caption">Fecha de tu último acceso</p>
+          </article>
+        </section>
+
+        <section class="info-card member-form-card" aria-labelledby="calendar-title">
+          <div class="section-heading member-list-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Calendario</p>
+              <h2 id="calendar-title">Asistencias por mes</h2>
+            </div>
+            <div class="calendar-controls">
+              <button class="secondary-button btn-compact" id="cal-prev-month" type="button" aria-label="Mes anterior">◀</button>
+              <strong class="calendar-month-label" id="cal-month-label">—</strong>
+              <button class="secondary-button btn-compact" id="cal-next-month" type="button" aria-label="Mes siguiente">▶</button>
+            </div>
+          </div>
+          <div class="attendance-calendar" id="user-attendance-calendar"></div>
+          <p class="list-note">Los días resaltados en verde indican al menos una entrada registrada al gimnasio.</p>
+        </section>
+
+        <section class="info-card" aria-labelledby="user-attendance-title">
+          <div class="section-heading member-list-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Bitácora personal</p>
+              <h2 id="user-attendance-title">Registro de entradas</h2>
+            </div>
+            <span class="member-total" id="user-attendance-total" aria-live="polite"></span>
+          </div>
+          <p class="table-empty" id="user-attendance-empty" hidden>Aún no tienes entradas registradas.</p>
+          <div class="table-scroll">
+            <table class="member-table">
+              <thead>
+                <tr>
+                  <th scope="col">Fecha</th>
+                  <th scope="col">Hora exacta de entrada</th>
+                  <th scope="col">Día de la semana</th>
+                </tr>
+              </thead>
+              <tbody id="user-attendance-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mi Perfil | Mi espacio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Normal">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú del socio">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link is-active" href="perfil.html" aria-current="page">
+          <span aria-hidden="true">♙</span> Mi Perfil
+        </a>
+        <a class="sidebar-link" href="membresia.html">
+          <span aria-hidden="true">▣</span> Mi Membresía y Pagos
+        </a>
+        <a class="sidebar-link" href="asistencias.html">
+          <span aria-hidden="true">⇥</span> Historial de Accesos
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar user-avatar-badge" id="user-sidebar-avatar" aria-hidden="true">S</span>
+        <span><strong data-user-name></strong><small>Socio</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow user-eyebrow">Portal del socio</p>
+          <h1 class="page-title">Mi Perfil</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <p class="form-message" id="user-global-message" role="status" aria-live="polite" hidden></p>
+
+      <section id="user-profile-view" aria-labelledby="profile-title">
+        <section class="info-card member-form-card">
+          <div class="section-heading member-form-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Cuenta del socio</p>
+              <h2 id="profile-title">Datos personales</h2>
+            </div>
+            <span class="member-status is-active" id="profile-matricula-badge">—</span>
+          </div>
+
+          <div class="profile-summary-header">
+            <div class="profile-avatar-wrap">
+              <img class="profile-photo-lg" id="profile-photo-img" alt="Foto de perfil" hidden>
+              <div class="profile-avatar-fallback" id="profile-avatar-fallback" aria-hidden="true">S</div>
+            </div>
+            <div>
+              <h3 class="profile-full-name" id="profile-full-name">—</h3>
+              <p class="profile-meta" id="profile-email-display">—</p>
+              <p class="profile-meta" id="profile-since-display">—</p>
+            </div>
+          </div>
+
+          <p class="form-message" id="user-profile-message" role="status" aria-live="polite"></p>
+          <form id="user-profile-form" enctype="multipart/form-data">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="profile-phone">Teléfono</label>
+                <input id="profile-phone" name="telefono" maxlength="45" autocomplete="tel" placeholder="Tu número telefónico">
+              </div>
+              <div class="form-field">
+                <label for="profile-photo">Actualizar foto de perfil (JPG, PNG o WebP; máx. 2 MB)</label>
+                <input id="profile-photo" name="foto" type="file" accept="image/jpeg,image/png,image/webp">
+              </div>
+              <div class="form-field">
+                <label for="profile-emergency-name">Contacto de emergencia</label>
+                <input id="profile-emergency-name" name="contactoEmergencia" maxlength="100" placeholder="Nombre completo">
+              </div>
+              <div class="form-field">
+                <label for="profile-emergency-phone">Teléfono de emergencia</label>
+                <input id="profile-emergency-phone" name="telefonoEmergencia" maxlength="45" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label for="profile-emergency-relation">Parentesco o relación</label>
+                <input id="profile-emergency-relation" name="relacionEmergencia" maxlength="45" placeholder="Ej. Madre, Pareja, Hermano">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-button user-primary-btn" id="save-user-profile-btn" type="submit">Guardar datos personales</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="info-card">
+          <div class="section-heading member-form-heading">
+            <div>
+              <p class="eyebrow user-eyebrow">Acceso y respaldo</p>
+              <h2>Seguridad</h2>
+            </div>
+          </div>
+          <p class="form-message" id="user-security-message" role="status" aria-live="polite"></p>
+          <form id="user-security-form">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="sec-email">Correo electrónico principal <span aria-hidden="true">*</span></label>
+                <input id="sec-email" name="correoPrincipal" type="email" maxlength="45" required>
+              </div>
+              <div class="form-field">
+                <label for="sec-recovery-email">Correo de recuperación</label>
+                <input id="sec-recovery-email" name="correoRecuperacion" type="email" maxlength="100" placeholder="respaldo@correo.com">
+              </div>
+              <div class="form-field">
+                <label for="sec-current-password">Contraseña actual <span aria-hidden="true">*</span></label>
+                <input id="sec-current-password" name="passwordActual" type="password" autocomplete="current-password" required>
+              </div>
+              <div class="form-field">
+                <label for="sec-new-password">Nueva contraseña (opcional)</label>
+                <input id="sec-new-password" name="passwordNueva" type="password" minlength="8" maxlength="4096" autocomplete="new-password" placeholder="Mínimo 8 caracteres">
+              </div>
+              <div class="form-field">
+                <label for="sec-confirm-password">Confirmar nueva contraseña</label>
+                <input id="sec-confirm-password" name="passwordConfirmar" type="password" minlength="8" maxlength="4096" autocomplete="new-password">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-button user-primary-btn" id="save-user-security-btn" type="submit">Actualizar seguridad</button>
+            </div>
+          </form>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

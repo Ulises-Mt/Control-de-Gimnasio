@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Comprobante de Pago | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Normal">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Cargando comprobante...</p>
+
+  <main class="dashboard" id="dashboard-content" hidden>
+    <header class="dashboard-header no-print">
+      <a class="brand" href="membresia.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+    </header>
+
+    <section class="info-card receipt-card" id="receipt-view" aria-labelledby="receipt-title">
+      <div class="section-heading member-form-heading">
+        <div>
+          <p class="eyebrow user-eyebrow">Gimnasio · Recibo electrónico</p>
+          <h1 class="page-title" id="receipt-title">Comprobante de Pago</h1>
+        </div>
+        <span class="member-status is-active">PAGADO</span>
+      </div>
+
+      <p class="form-message" id="receipt-message" role="status" aria-live="polite"></p>
+
+      <dl class="user-info" id="receipt-details">
+        <div><dt>Folio</dt><dd id="rec-folio">—</dd></div>
+        <div><dt>Fecha de pago</dt><dd id="rec-fecha">—</dd></div>
+        <div><dt>Socio</dt><dd id="rec-socio">—</dd></div>
+        <div><dt>Matrícula</dt><dd id="rec-matricula">—</dd></div>
+        <div><dt>Método de pago</dt><dd id="rec-metodo">—</dd></div>
+        <div><dt>Referencia</dt><dd id="rec-referencia">—</dd></div>
+        <div><dt>Registrado por</dt><dd id="rec-registrado">—</dd></div>
+      </dl>
+
+      <div class="receipt-total">
+        <span>Total pagado</span>
+        <span id="rec-monto">—</span>
+      </div>
+
+      <div class="receipt-actions no-print">
+        <button class="secondary-button" id="receipt-print-button" type="button">Imprimir / Guardar PDF</button>
+        <button class="primary-button user-primary-btn" id="receipt-download-pdf" type="button">Descargar PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

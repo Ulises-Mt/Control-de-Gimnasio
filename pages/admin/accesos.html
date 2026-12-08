@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Control de accesos | Gimnasio</title>
+  <link rel="stylesheet" href="../../assets/css/dashboard.css?v=24">
+</head>
+<body data-expected-role="Administrador">
+  <p class="loading-message" id="dashboard-status" role="status" aria-live="polite">Comprobando tu sesión...</p>
+
+  <div class="admin-layout" id="dashboard-content" hidden>
+    <aside class="admin-sidebar" aria-label="Menú principal">
+      <a class="brand sidebar-brand" href="index.html">
+        <img class="brand-logo" src="../../assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <a class="sidebar-link" href="index.html">
+          <span aria-hidden="true">▦</span> Inicio
+        </a>
+        <a class="sidebar-link" href="gestionsocial.html">
+          <span aria-hidden="true">♙</span> Clientes
+        </a>
+        <a class="sidebar-link" href="membresias.html">
+          <span aria-hidden="true">▣</span> Membresías y pagos
+        </a>
+        <a class="sidebar-link is-active" href="accesos.html" aria-current="page">
+          <span aria-hidden="true">⇥</span> Control de accesos
+        </a>
+        <a class="sidebar-link" href="reportes.html">
+          <span aria-hidden="true">▤</span> Reportes
+        </a>
+        <a class="sidebar-link" href="usuarios.html">
+          <span aria-hidden="true">⚙</span> Usuarios
+        </a>
+        <a class="sidebar-link" href="respaldo.html">
+          <span aria-hidden="true">⛁</span> Respaldo BD
+        </a>
+      </nav>
+      <div class="sidebar-user">
+        <span class="sidebar-avatar" aria-hidden="true">A</span>
+        <span><strong data-user-name></strong><small>Administrador</small></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar-nav">
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+        <span class="sidebar-toggle-bar" aria-hidden="true"></span>
+      </button>
+    </aside>
+
+    <main class="dashboard admin-main">
+      <header class="dashboard-header">
+        <div>
+          <p class="eyebrow">Administración</p>
+          <h1 class="page-title">Control de accesos</h1>
+        </div>
+        <button class="logout" id="logout-button" type="button">Cerrar sesión</button>
+      </header>
+
+      <section class="info-card member-form-card" aria-labelledby="checkin-title">
+        <div class="section-heading member-form-heading">
+          <div>
+            <p class="eyebrow">Registro</p>
+            <h2 id="checkin-title">Registrar entrada</h2>
+          </div>
+        </div>
+        <p class="form-message" id="checkin-message" role="status" aria-live="polite"></p>
+        <form id="checkin-form">
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="checkin-member">Socio <span aria-hidden="true">*</span></label>
+              <select id="checkin-member" name="idcliente" required></select>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" id="checkin-button" type="submit">Registrar entrada</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="info-card member-list-card" aria-labelledby="attendance-title">
+        <div class="section-heading member-list-heading">
+          <div>
+            <p class="eyebrow">Bitácora</p>
+            <h2 id="attendance-title">Historial de asistencias</h2>
+          </div>
+          <span class="member-total" id="attendance-total" aria-live="polite"></span>
+        </div>
+        <div class="member-filters">
+          <div class="form-field">
+            <label for="attendance-search">Buscar socio</label>
+            <input id="attendance-search" type="search" placeholder="Nombre del socio">
+          </div>
+        </div>
+        <p class="table-empty" id="attendance-empty" hidden>No hay registros de asistencia.</p>
+        <div class="table-scroll">
+          <table class="member-table">
+            <thead>
+              <tr>
+                <th scope="col">Socio</th>
+                <th scope="col">Fecha y hora de entrada</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-table-body"></tbody>
+          </table>
+        </div>
+        <p class="list-note" id="attendance-note" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../assets/js/dashboard.js?v=17" defer></script>
+</body>
+</html>

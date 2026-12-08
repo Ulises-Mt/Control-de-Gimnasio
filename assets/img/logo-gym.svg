@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 120" role="img" aria-label="GYM &amp; Fitness Center">
+  <g fill="#0e0e11">
+    <!-- Texto superior GYM -->
+    <text x="130" y="34" text-anchor="middle" font-family="Impact, 'Arial Black', sans-serif" font-size="34" font-weight="900" letter-spacing="3">GYM</text>
+
+    <!-- Barra curva central -->
+    <path d="M52 58 Q130 48 208 58 L208 65 Q130 55 52 65 Z"/>
+
+    <!-- Discos lado izquierdo (3 discos gruesos en perspectiva) -->
+    <ellipse cx="32" cy="62" rx="7" ry="20" transform="rotate(-8 32 62)"/>
+    <ellipse cx="43" cy="61" rx="8" ry="25" transform="rotate(-6 43 61)"/>
+    <ellipse cx="56" cy="60" rx="10" ry="30" transform="rotate(-4 56 60)"/>
+    <rect x="20" y="59" width="8" height="6" rx="3" transform="rotate(-8 24 62)"/>
+
+    <!-- Discos lado derecho (3 discos gruesos en perspectiva) -->
+    <ellipse cx="204" cy="60" rx="10" ry="30" transform="rotate(4 204 60)"/>
+    <ellipse cx="217" cy="61" rx="8" ry="25" transform="rotate(6 217 61)"/>
+    <ellipse cx="228" cy="62" rx="7" ry="20" transform="rotate(8 228 62)"/>
+    <rect x="232" y="59" width="8" height="6" rx="3" transform="rotate(8 236 62)"/>
+
+    <!-- Símbolo & central con contorno blanco para resaltar sobre la barra -->
+    <text x="130" y="67" text-anchor="middle" font-family="'Arial Black', Impact, sans-serif" font-size="22" font-weight="900" stroke="#ffffff" stroke-width="4" paint-order="stroke">&amp;</text>
+
+    <!-- Texto inferior FITNESS CENTER -->
+    <text x="130" y="88" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="14" font-weight="900" letter-spacing="3.2">FITNESS</text>
+    <text x="130" y="102" text-anchor="middle" font-family="'Arial Black', sans-serif" font-size="9.5" font-weight="800" letter-spacing="2.8">CENTER</text>
+  </g>
+</svg>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0e0e11">
+  <title>Iniciar sesión | Gimnasio</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=15">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="signin-title">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/img/logo-gym.svg" alt="GYM &amp; Fitness Center">
+      </a>
+      <h2 id="signin-title">Iniciar sesión</h2>
+      <p class="subtitle">Ingresa tus credenciales para entrar a tu panel.</p>
+
+      <form id="login-form" action="config/validar.php" method="post">
+        <div class="field">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" placeholder="tu@correo.com" autocomplete="username" maxlength="100" required>
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="password-input">
+            <input id="password" name="password" type="password" placeholder="Tu contraseña" autocomplete="current-password" required>
+            <button class="password-toggle" type="button" aria-label="Mostrar contraseña" aria-controls="password" aria-pressed="false">
+              <svg class="password-icon password-icon-hidden" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3l18 18"></path>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path>
+                <path d="M9.9 5.2A10.5 10.5 0 0 1 12 5c5 0 8.3 4.5 9 6-.3.7-1.2 2-2.7 3.3"></path>
+                <path d="M6.6 6.6C4.5 7.8 3.3 9.7 3 11c.7 1.5 4 6 9 6 1 0 1.9-.2 2.8-.5"></path>
+              </svg>
+              <svg class="password-icon password-icon-visible" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden>
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <label class="remember-row">
+          <input id="remember-email" type="checkbox">
+          <span>Recordarme</span>
+        </label>
+
+        <button class="submit-btn" type="submit">Entrar ahora</button>
+        <p class="message" id="login-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="login-footer-note">Acceso de socios y administración</p>
+    </section>
+
+    <section class="login-intro" aria-label="Bienvenida">
+      <span class="eyebrow">Portal del gimnasio</span>
+      <h1>Bienvenido de vuelta</h1>
+      <p class="intro-text">
+        Consulta el estado de tu membresía, genera tu código QR de acceso y lleva el control de tus asistencias desde un solo lugar.
+      </p>
+    </section>
+  </main>
+
+  <script src="assets/js/script.js?v=3" defer></script>
+</body>
+</html>
