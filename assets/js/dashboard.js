@@ -1010,12 +1010,13 @@ async function loadAttendanceData() {
 
 document.querySelector("#checkin-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
+  const form = event.currentTarget;
   const submitButton = document.querySelector("#checkin-button");
   submitButton.disabled = true;
   setStatusMessage("checkin-message", "");
 
   try {
-    const datos = new FormData(event.currentTarget);
+    const datos = new FormData(form);
     datos.set("accion", "registrarEntrada");
     const response = await fetch("../../config/accesos.php", {
       method: "POST",
@@ -1028,7 +1029,7 @@ document.querySelector("#checkin-form")?.addEventListener("submit", async (event
       throw new Error(result.mensaje || "No se pudo registrar la entrada.");
     }
 
-    event.currentTarget.reset();
+    form?.reset();
     setStatusMessage("checkin-message", result.mensaje, "success");
     await loadAttendanceData();
   } catch (error) {
